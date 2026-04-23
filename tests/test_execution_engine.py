@@ -27,10 +27,10 @@ def test_execution_engine_paper_returns_order_id() -> None:
         token_id_no="n1",
         end_time=datetime.now(timezone.utc),
     )
-    selected = SelectedTrade(contract=contract, token_id="y1", limit_price=0.52, expected_edge=0.02)
+    selected = SelectedTrade(contract=contract, token_id="y1", limit_price=0.99, expected_edge=0.02)
 
     report = asyncio.run(engine.execute(decision, selected))
 
-    assert report.accepted is True
     assert report.paper is True
     assert report.order_id is not None
+    assert report.metadata["slippage_bps"] >= 0

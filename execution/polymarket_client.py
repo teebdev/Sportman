@@ -46,7 +46,10 @@ class PolymarketClientAdapter:
     async def fetch_active_markets(self, limit: int = 200) -> list[dict]:
         url = f"{self.settings.polymarket_host.rstrip('/')}/markets"
         params = {"closed": "false", "limit": str(limit)}
-        import aiohttp
+        try:
+            import aiohttp
+        except ImportError:
+            return []
 
         async with aiohttp.ClientSession() as session:
             async with session.get(url, params=params, timeout=8) as resp:
@@ -61,6 +64,23 @@ class PolymarketClientAdapter:
                 if isinstance(val, list):
                     return val
         return []
+
+    async def fetch_orderbook(self, token_id: str) -> dict:
+        url = f"{self.settings.polymarket_host.rstrip('/')}/book"
+        params = {"token_id": token_id}
+        try:
+            import aiohttp
+        except ImportError:
+            return {}
+
+        async with aiohttp.ClientSession() as session:
+            async with session.get(url, params=params, timeout=5) as resp:
+                if resp.status != 200:
+                    return {}
+                data = await resp.json()
+        if isinstance(data, dict):
+            return data
+        return {}
 
     async def place_limit_order(self, req: PolymarketOrderRequest) -> dict:
         client = self.get_client()

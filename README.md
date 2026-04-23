@@ -41,7 +41,8 @@ Modular Python trading bot scaffold for exploiting latency mismatches between Bi
 - Risk manager with drawdown and consecutive-loss circuit breakers.
 - Debate coordinator (Bull/Bear/Risk voting).
 - Paper execution reports and guarded live-mode plumbing.
-- Backtest replay skeleton and paper session tracker.
+- Event-style backtest engine with KPI reporting (win-rate, expectancy, drawdown).
+- Paper exchange simulator with orderbook-aware fill/slippage modeling.
 
 ## Quickstart
 
